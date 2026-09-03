@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Security.AccessControl;
 
 /* EXERCÍCIO DA APOSTILA EXERCÍCIOS DE ALGORITMOS DO GUSTAVO GUANABARA*/
@@ -254,3 +255,348 @@ já fumou. Considere que um fumante perde 10 min de vida a cada cigarro. Calcule
 
 /* 17- Escreva um programa que pergunte a velocidade de um carro. Caso ultrapasse 80Km/h, exiba uma mensagem dizendo que o usuário foi multado. Nesse caso, exiba
 o valor da multa, cobrando R$5 por cada Km acima da velocidade permitida. */
+
+//Console.WriteLine("Qual a velocidade do carro?");
+//int velocidade = int.Parse(Console.ReadLine());
+//int valorMulta;
+//int valorCobrado = 5;
+//int kmAcima;
+//int velocidadeMaxima = 80;
+
+//if (velocidade > velocidadeMaxima)
+//{
+//    kmAcima = velocidade - velocidadeMaxima;
+//    valorMulta = kmAcima * valorCobrado;
+
+//    Console.WriteLine("Você foi multado no valor de R${0} por estar acima da velocidade máxima da via que é de {1}Km/h.", valorMulta, velocidadeMaxima);
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 18) Faça um programa que leia o ano de nascimento de uma pessoa, calcule a idade dela e depois mostre se ela pode ou não votar. */
+
+//Console.WriteLine("Qual sua data de nascimento?");
+//DateTime dataNascimento = DateTime.Parse(Console.ReadLine());
+//DateTime dataAtual = DateTime.Today;
+
+//int idade = dataAtual.Year - dataNascimento.Year;
+
+//if (dataAtual < dataNascimento.AddYears(idade))
+//{
+//    Console.WriteLine("Adicionando a idade " + idade + " no ano de nascimento da pessoa: " + dataNascimento.AddYears(idade));
+//    idade--; 
+//} 
+//if (idade >= 16)
+//{
+//    Console.WriteLine("Você já pode votar!");
+//} else
+//{
+//    Console.WriteLine("Você ainda não pode votar por ter menos de 16 anos.");
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 19) Crie um algoritmo que leia o nome e as duas notas de um aluno, calcule a sua média e mostre na tela. No final, analise a média e mostre se o aluno teve ou
+não um bom aproveitamento (se ficou acima da média 7.0). */
+
+//Console.WriteLine("Digite o nome do aluno: ");
+//string nome = Console.ReadLine();
+//Console.Write("Digite as notas do aluno {0}: ", nome);
+//string[] notas = Console.ReadLine().Split(' ');
+//double nota1 = double.Parse(notas[0], CultureInfo.InvariantCulture);
+//double nota2 = double.Parse(notas[1], CultureInfo.InvariantCulture);
+//double media = (nota1 + nota2) / notas.Length;
+
+//if (media >= 7)
+//{
+//    Console.WriteLine("O aluno {0} teve um bom aproveitamento, pois a média {1} foi igual ou maior que a média de corte que é 7.0.", nome, media.ToString("F1", CultureInfo.InvariantCulture));
+//} 
+//else
+//{
+//    Console.WriteLine("O aluno {0} não teve um bom aproveitamento, pois a média {1} foi menor que a média de corte que é 7.0.", nome, media.ToString("F1", CultureInfo.InvariantCulture));
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 20) Desenvolva um programa que leia um número inteiro e mostre se ele é PAR ou ÍMPAR. */
+//Console.WriteLine("Digite um número inteiro qualquer: ");
+//int numero = int.Parse(Console.ReadLine());
+
+//if (numero % 2 == 0)
+//{
+//    Console.WriteLine("O número {0} digitado é par!", numero);
+//}
+//else
+//{
+//    Console.WriteLine("O número {0} digitado é ímpar!", numero);
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 21) Faça um algoritmo que leia um determinado ano e mostre se ele é ou não BISSEXTO. */
+
+//Console.WriteLine("Digite um ano: ");
+//int ano = int.Parse(Console.ReadLine());
+
+//if ((ano % 400 == 0) || ((ano % 4 == 0) && (ano % 100 != 0)))
+//{
+//    Console.WriteLine("O ano {0} é ano bissexto.", ano);
+//} else
+//{
+//    Console.WriteLine("O ano {0} não é um ano bissexto.", ano);
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 22) Escreva um programa que leia o ano de nascimento de um rapaz e mostre a sua situação em relação ao alistamento militar.
+- Se estiver antes dos 18 anos, mostre em quantos anos faltam para o alistamento.
+- Se já tiver depois dos 18 anos, mostre quantos anos já se passaram do alistamento. */
+
+//Console.WriteLine("Qual sua data de nascimento?");
+//DateTime dataNascimento = DateTime.Parse(Console.ReadLine());
+//DateTime dataAtual = DateTime.Today;
+
+//int idade = dataAtual.Year - dataNascimento.Year;
+//DateTime aniversario18Anos = dataNascimento.AddYears(18);
+
+//if (dataAtual < dataNascimento.AddYears(idade))
+//{
+//    Console.WriteLine("Adicionando a idade " + idade + " no ano de nascimento da pessoa: " + dataNascimento.AddYears(idade));
+//    idade--;
+//}
+//if (idade > 18)
+//{
+//    TimeSpan diferenca = dataAtual - aniversario18Anos; // calcular quantos dias já se passaram desde os 18 anos
+//    //int diferenca = dataAtual.Year - aniversario18Anos.Year; calcula o ano sem considerar o mês ou dia. Não é a formamais correta.
+//    Console.WriteLine("Você já se alistou no exercíto e tem {0} dias que você se alistou!", diferenca);
+//}
+//else
+//{ 
+//    TimeSpan diferenca = aniversario18Anos - dataAtual; // calcular quantos dias já faltam para completar 18 anos para poder se alistar
+//    //int diferenca = aniversario18Anos.Year - dataAtual.Year; calcula o ano sem considerar o mês ou dia. Não é a formamais correta.
+//    Console.WriteLine("Você ainda não se alistou no exercíto e faltam {0} para você se alistar.", diferenca);
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 23) Numa promoção exclusiva para o Dia da Mulher, uma loja quer dar descontos para todos, mas especialmente para mulheres. Faça um programa que leia nome,
+sexo e o valor das compras do cliente e calcule o preço com desconto. Sabendo que:
+- Homens ganham 5% de desconto
+- Mulheres ganham 13% de desconto */
+
+//Console.WriteLine("Digite o nome, sexo e o valor da compra do cliente: ");
+//string[] info = Console.ReadLine().Split(' ');
+//string nome = info[0];
+//string sexo = info[1];
+//double valorCompra = double.Parse(info[2], CultureInfo.InvariantCulture);
+
+//if (sexo.Equals("masculino", StringComparison.OrdinalIgnoreCase))
+//{
+//    double percentualDesconto = 0.05
+//;    double desconto = valorCompra * percentualDesconto; // 5% => 5 / 100
+//    double valorDesconto = valorCompra - desconto;
+//    Console.WriteLine("O valor total da compra com desenconto de 5% para os homens é de R$ {0}, sendo o desconto igual a {1}", valorDesconto.ToString("F2", CultureInfo.InvariantCulture), desconto.ToString("F2", CultureInfo.InvariantCulture));
+//}
+//else if (sexo.Equals("feminino", StringComparison.OrdinalIgnoreCase))
+//{
+//    double percentualDesconto = 0.13; 
+//    double desconto = valorCompra * percentualDesconto; // 5% => 5 / 100
+//    double valorDesconto = valorCompra - desconto;
+//    Console.WriteLine("O valor total da compra com desenconto de 13% para as mulheres é de R$ {0}, sendo o desconto igual a {1}", valorDesconto.ToString("F2", CultureInfo.InvariantCulture), desconto.ToString("F2", CultureInfo.InvariantCulture));
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 24) Faça um algoritmo que pergunte a distância que um passageiro deseja percorrer em Km. Calcule o preço da passagem, cobrando R$0.50 por Km para
+viagens até 200Km e R$0.45 para viagens mais longas.*/
+
+//Console.WriteLine("Qual a distância você pretende percorrer em km? ");
+//double distancia = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+
+//if (distancia <= 200)
+//{
+//    double valorCobrado = 0.50;
+//    double valorPassagem = distancia * valorCobrado;
+
+//    Console.WriteLine("O valor da passagem para percorrer a distância de {0}km é de R$ {1}.", distancia, valorPassagem.ToString("F2", CultureInfo.InvariantCulture));
+//} 
+//else
+//{
+//    double valorCobrado = 0.45;
+//    double valorPassagem = distancia * valorCobrado;
+
+//    Console.WriteLine("O valor da passagem para percorrer a distância de {0}km é de R$ {1}.", distancia, valorPassagem.ToString("F2", CultureInfo.InvariantCulture));
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 25) [DESAFIO] Crie um programa que leia o tamanho de três segmentos de reta. Analise seus comprimentos e diga se é possível formar um triângulo com essas
+retas. Matematicamente, para três segmentos formarem um triângulo, o comprimento de cada lado deve ser menor que a soma dos outros dois. */
+
+//Console.WriteLine("Digite 3 tamanhos de segmento de reta: ");
+//string[] dados = Console.ReadLine().Split(' ');
+//double l1 = double.Parse(dados[0]);
+//double l2 = double.Parse(dados[1]);
+//double l3 = double.Parse(dados[2]);
+
+//if ((l1 < l2 + l3) && (l2 < l1 + l3) && (l3 < l1 + l2))
+//{
+//    Console.WriteLine("Com as medidas informadas, é possível formar um triângulo.");
+//}
+//else
+//{
+//    Console.WriteLine("Com as medidas informadas, não é possível formar um triângulo.");
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 26) Escreva um algoritmo que leia dois números inteiros e compare-os, mostrando na tela uma das mensagens abaixo:
+- O primeiro valor é o maior
+- O segundo valor é o maior
+- Não existe valor maior, os dois são iguais */
+
+//Console.WriteLine("Escreva dois números: ");
+//string[] numeros = Console.ReadLine().Split(' ');
+//double numero1 = double.Parse(numeros[0]);
+//double numero2 = double.Parse(numeros[1]);
+
+//if (numero1 > numero2)
+//{
+//    Console.WriteLine("O primeiro número é o maior");
+//}
+//else if (numero1 < numero2)
+//{
+//    Console.WriteLine("O segundo número é o maior");
+//}
+//else
+//{
+//    Console.WriteLine("Não existe valor maior, os dois são iguais");
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 27) Crie um programa que leia duas notas de um aluno e calcule a sua média, mostrando uma mensagem no final, de acordo com a média atingida:
+- Média até 4.9: REPROVADO
+- Média entre 5.0 e 6.9: RECUPERAÇÃO
+- Média 7.0 ou superior: APROVADO */
+
+//Console.WriteLine("Digite as duas notas do aluno: ");
+//string[] notas = Console.ReadLine().Split(' ');
+//double nota1 = double.Parse(notas[0], CultureInfo.InvariantCulture);
+//double nota2 = double.Parse(notas[1], CultureInfo.InvariantCulture);
+
+//double media = (nota1 + nota2) / notas.Length;
+
+//if (media <= 4.9)
+//{
+//    Console.WriteLine("A sua média foi de {0} e você está REPROVADO!", media.ToString("F2", CultureInfo.InvariantCulture));
+//}
+//else if ((media > 4.9) && (media <= 6.9))
+//{
+//    Console.WriteLine("A sua média foi de {0} e você está de RECUPERAÇÃO!", media.ToString("F2", CultureInfo.InvariantCulture));
+//}
+//else
+//{
+//    Console.WriteLine("A sua média foi de {0} e você está APROVADO! PARABÉNS!", media.ToString("F2", CultureInfo.InvariantCulture));
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+/* 28) Faça um programa que leia a largura e o comprimento de um terreno retangular, calculando e mostrando a sua área em m². O programa também
+devemostrar a classificação desse terreno, de acordo com a lista abaixo:
+- Abaixo de 100m² = TERRENO POPULAR
+- Entre 100m² e 500m² = TERRENO MASTER
+- Acima de 500m² = TERRENO VIP */
+
+//Console.WriteLine("Digite a largura e comprimento do retângulo: ");
+//string[] tamanho = Console.ReadLine().Split(' ');
+//double largura = double.Parse(tamanho[0], CultureInfo.InvariantCulture);
+//double comprimento = double.Parse(tamanho[1], CultureInfo.InvariantCulture);
+
+//double area = largura * comprimento;
+
+//if (area <= 100)
+//{
+//    Console.WriteLine("A área do retângulo é de {0}m² e o terreno é classificado como Terreno Popular.", area.ToString("F2", CultureInfo.InvariantCulture));
+//}
+//else if ((area > 100) && (area <= 500))
+//{
+//    Console.WriteLine("A área do retângulo é de {0}m² e o terreno é classificado como Terreno Master.", area.ToString("F2", CultureInfo.InvariantCulture));
+//}
+//else
+//{
+//    Console.WriteLine("A área do retângulo é de {0}m² e o terreno é classificado como Terreno Vip.", area.ToString("F2", CultureInfo.InvariantCulture));
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 29) Desenvolva um programa que leia o nome de um funcionário, seu salário, quantos anos ele trabalha na empresa e mostre seu novo salário, reajustado de
+acordo com a tabela a seguir:
+- Até 3 anos de empresa: aumento de 3%
+- entre 3 e 10 anos: aumento de 12.5%
+- 10 anos ou mais: aumento de 20% */
+
+//Console.WriteLine("Digite o nome do funcionário, seu salário e quantos anos ele está na empresa: ");
+//string[] dados = Console.ReadLine().Split(' ');
+//string nome = dados[0];
+//double salario = double.Parse(dados[1], CultureInfo.InvariantCulture);
+//int ano = int.Parse(dados[2]);
+
+//if (ano <= 3)
+//{
+//    double percentReajuste = 0.03;
+//    double aumento = salario * percentReajuste;
+//    salario = salario + aumento;
+
+//    Console.WriteLine("O funcionario {0} teve um reajuste de R${1} e seu novo salário é de R${2}.", nome, aumento.ToString("F2", CultureInfo.InvariantCulture), salario.ToString("F2", CultureInfo.InvariantCulture));
+//}
+//else if ((ano > 3) && (ano <= 9))
+//{
+//    double percentReajuste = 0.125;
+//    double aumento = salario * percentReajuste;
+//    salario = salario + aumento;
+
+//    Console.WriteLine("O funcionario {0} teve um reajuste de R${1} e seu novo salário é de R${2}.", nome, aumento.ToString("F2", CultureInfo.InvariantCulture), salario.ToString("F2", CultureInfo.InvariantCulture));
+//}
+//else
+//{
+//    double percentReajuste = 0.2;
+//    double aumento = salario * percentReajuste;
+//    salario = salario + aumento;
+
+//    Console.WriteLine("O funcionario {0} teve um reajuste de R${1} e seu novo salário é de R${2}.", nome, aumento.ToString("F2", CultureInfo.InvariantCulture), salario.ToString("F2", CultureInfo.InvariantCulture));
+//}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+/* 30) [DESAFIO] Refaça o algoritmo 25, acrescentando o recurso de mostrar que tipo de triângulo será formado:
+- EQUILÁTERO: todos os lados iguais
+- ISÓSCELES: dois lados iguais
+- ESCALENO: todos os lados diferentes */
+
+//Console.WriteLine("Digite 3 tamanhos de segmento de reta: ");
+//string[] dados = Console.ReadLine().Split(' ');
+//double l1 = double.Parse(dados[0]);
+//double l2 = double.Parse(dados[1]);
+//double l3 = double.Parse(dados[2]);
+
+//if ((l1 < l2 + l3) && (l2 < l1 + l3) && (l3 < l1 + l2))
+//{
+//    Console.WriteLine("Com as medidas informadas, é possível formar um triângulo ");
+
+//    if ((l1 == l2) && (l2 == l3))
+//    {
+//        Console.WriteLine("e o triângulo formado será um triângulo EQUILÁTERO!");
+//    }
+//    else if ((l1 == l2) || (l1 == l3) || (l2 == l3) )
+//    {
+//        Console.WriteLine("e o triângulo formado será um triângulo ISÓSCELES!");
+//    }
+//    else
+//    {
+//        Console.WriteLine("e o triângulo formado será um triângulo ESCALENO!");
+//    }
+//}
+//else
+//{
+//    Console.WriteLine("Com as medidas informadas, não é possível formar um triângulo.");
+//}
